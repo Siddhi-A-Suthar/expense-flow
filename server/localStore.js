@@ -4,7 +4,9 @@ import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const DB_PATH = path.join(__dirname, 'local-db.json');
+const DB_PATH = process.env.VERCEL
+  ? '/tmp/expenseflow-local-db.json'
+  : path.join(__dirname, 'local-db.json');
 
 function readDb() {
   try {
